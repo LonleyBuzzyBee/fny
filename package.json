@@ -1,70 +1,30 @@
 {
   "name": "fny",
-  "version": "0.1.0",
-  "homepage": "https://lonleybuzzybee.github.io/fny/",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@ant-design/icons": "^4.2.1",
-    "@reduxjs/toolkit": "^2.10.1",
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.5.0",
-    "@testing-library/user-event": "^7.2.1",
-    "antd": "^4.4.3",
-    "bootstrap": "^4.5.0",
-    "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
-    "express": "^4.18.2",
-    "firebase": "^9.0.0",
-    "nodemailer": "^6.9.7",
-    "react": "^16.13.1",
-    "react-dom": "^16.13.1",
-    "react-icons": "^4.1.0",
-    "react-redux": "^7.2.1",
-    "react-redux-firebase": "^3.1.1",
-    "react-router-dom": "^5.3.4",
-    "react-scripts": "^5.0.1",
-    "react-star-ratings": "^2.3.0",
-    "reactstrap": "^8.5.1",
-    "redux": "^4.2.1",
-    "redux-firestore": "^0.12.0",
-    "sass": "^1.88.0",
-    "scss": "^0.2.4",
-    "webpack": "^4.42.0"
-  },
   "scripts": {
-    "start": "react-app-rewired --openssl-legacy-provider start",
-    "build": "react-app-rewired --openssl-legacy-provider build",
-    "postbuild": "node scripts/copy-404.js",
-    "test": "react-app-rewired test",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
-    "server": "node server.js"
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build && node scripts/copy-404.js"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "lucide-react": "^0.553.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "assert": "^2.1.0",
-    "buffer": "^6.0.3",
-    "crypto-browserify": "^3.12.1",
-    "gh-pages": "^6.3.0",
-    "https-browserify": "^1.0.0",
-    "os-browserify": "^0.3.0",
-    "path-browserify": "^1.0.1",
-    "process": "^0.11.10",
-    "react-app-rewired": "^2.2.1",
-    "stream-browserify": "^3.0.0",
-    "stream-http": "^3.2.0",
-    "url": "^0.11.4"
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.0.0"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "websocket-driver": "0.7.5"
   }
 }
