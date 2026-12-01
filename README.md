@@ -25,6 +25,7 @@ An admin account must receive the `admin: true` **custom claim** from a trusted 
 
 ```sh
 npm run typecheck
+npm run format:check
 npm test
 npm run build
 ```

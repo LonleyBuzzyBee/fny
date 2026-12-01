@@ -1,5 +1,18 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { createUserWithEmailAndPassword, getIdTokenResult, onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut, type User } from 'firebase/auth'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
+import {
+  createUserWithEmailAndPassword,
+  getIdTokenResult,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut,
+  type User,
+} from 'firebase/auth'
 import { auth, firebaseEnabled } from '../lib/firebase'
 
 type AuthValue = {
@@ -21,30 +34,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!auth) return
-    return onAuthStateChanged(auth, async nextUser => {
-      setUser(nextUser)
-      if (nextUser) {
-        try {
-          const token = await getIdTokenResult(nextUser)
-          setIsAdmin(token.claims.admin === true)
-        } catch {
+    return onAuthStateChanged(
+      auth,
+      async (nextUser) => {
+        setUser(nextUser)
+        if (nextUser) {
+          try {
+            const token = await getIdTokenResult(nextUser)
+            setIsAdmin(token.claims.admin === true)
+          } catch {
+            setIsAdmin(false)
+          }
+        } else {
           setIsAdmin(false)
         }
-      } else {
-        setIsAdmin(false)
-      }
-      setLoading(false)
-    }, () => setLoading(false))
+        setLoading(false)
+      },
+      () => setLoading(false),
+    )
   }, [])
 
   const value: AuthValue = {
-    user, isAdmin, loading, enabled: firebaseEnabled,
+    user,
+    isAdmin,
+    loading,
+    enabled: firebaseEnabled,
     signIn: async (email, password) => {
-      if (!auth) throw new Error('Sign-in is unavailable in the portfolio demo.')
+      if (!auth)
+        throw new Error('Sign-in is unavailable in the portfolio demo.')
       await signInWithEmailAndPassword(auth, email, password)
     },
     signUp: async (email, password) => {
-      if (!auth) throw new Error('Sign-up is unavailable in the portfolio demo.')
+      if (!auth)
+        throw new Error('Sign-up is unavailable in the portfolio demo.')
       await createUserWithEmailAndPassword(auth, email, password)
     },
     signOut: async () => {

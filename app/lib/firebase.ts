@@ -12,8 +12,11 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-export const firebaseEnabled = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId)
+export const firebaseEnabled = Boolean(
+  config.apiKey && config.authDomain && config.projectId && config.appId,
+)
 const app: FirebaseApp | null = firebaseEnabled ? initializeApp(config) : null
 export const auth: Auth | null = app ? getAuth(app) : null
 export const db: Firestore | null = app ? getFirestore(app) : null
-export const storage: FirebaseStorage | null = app && config.storageBucket ? getStorage(app) : null
+export const storage: FirebaseStorage | null =
+  app && config.storageBucket ? getStorage(app) : null

@@ -1,4 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
 import { addCartItem, cartTotals, changeCartQuantity } from '../lib/cart'
 import type { CartItem, Product } from '../types'
 
@@ -11,7 +17,13 @@ function readCart(): CartItem[] {
     return data.filter((item): item is CartItem => {
       if (!item || typeof item !== 'object') return false
       const row = item as Partial<CartItem>
-      return typeof row.product?.id === 'string' && typeof row.product.price === 'number' && Number.isFinite(row.product.price) && Number.isInteger(row.quantity) && (row.quantity ?? 0) > 0
+      return (
+        typeof row.product?.id === 'string' &&
+        typeof row.product.price === 'number' &&
+        Number.isFinite(row.product.price) &&
+        Number.isInteger(row.quantity) &&
+        (row.quantity ?? 0) > 0
+      )
     })
   } catch {
     return []
@@ -31,14 +43,18 @@ const CartContext = createContext<CartValue | null>(null)
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(readCart)
-  useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)) }, [cart])
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+  }, [cart])
 
   const value: CartValue = {
     cart,
     totals: cartTotals(cart),
-    add: product => setCart(current => addCartItem(current, product)),
-    change: (id, delta) => setCart(current => changeCartQuantity(current, id, delta)),
-    remove: id => setCart(current => current.filter(item => item.product.id !== id)),
+    add: (product) => setCart((current) => addCartItem(current, product)),
+    change: (id, delta) =>
+      setCart((current) => changeCartQuantity(current, id, delta)),
+    remove: (id) =>
+      setCart((current) => current.filter((item) => item.product.id !== id)),
     clear: () => setCart([]),
   }
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
